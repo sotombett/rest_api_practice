@@ -1,0 +1,142 @@
+{
+  "info": {
+    "name": "Books REST API (ПР №21)",
+    "description": "Коллекция запросов для тестирования REST API (GET, POST, PUT, PATCH, DELETE, фильтрация, пагинация, ошибки)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET Информация об API",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "GET Все книги",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "GET Книги с фильтрацией и пагинацией",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books?author=Иван&genre=Программирование&page=1&limit=10"
+      }
+    },
+    {
+      "name": "GET Книга по ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "POST Создать книгу",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"JavaScript для начинающих (2-е изд.)\",\n  \"author\": \"Иван Иванов\",\n  \"year\": 2024,\n  \"isbn\": \"123-456-789\",\n  \"genre\": \"Программирование\"\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "POST Конфликт ISBN (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Другая книга\",\n  \"author\": \"Автор\",\n  \"isbn\": \"123-456-789\"\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "POST Ошибка валидации (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"year\": 2024\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "PUT Полное обновление книги",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Обновленное название\",\n  \"author\": \"Новый автор\",\n  \"year\": 2024,\n  \"genre\": \"Программирование\",\n  \"available\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "PATCH Частичное обновление книги",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"available\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "DELETE Удалить книгу",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/books/2"
+      }
+    },
+    {
+      "name": "GET Несуществующая книга (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/999"
+      }
+    }
+  ]
+}

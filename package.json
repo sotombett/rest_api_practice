@@ -1,0 +1,21 @@
+{
+  "name": "rest-api-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №21: Создание REST API (Express.js)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "rest-api",
+    "crud",
+    "pagination"
+  ],
+  "license": "ISC"
+}
